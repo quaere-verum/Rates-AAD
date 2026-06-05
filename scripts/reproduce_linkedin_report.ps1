@@ -84,4 +84,4 @@ try {
 }
 
 Require-File "docs\linkedin_aad_xva_report.pdf"
-Write-Host "Regenerated LinkedIn report from checked-in benchmark artifacts."
+Write-Host "Regenerated LinkedIn report from local benchmark artifacts."

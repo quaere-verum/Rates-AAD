@@ -184,7 +184,7 @@ def write_metrics(headline: dict[str, list[dict[str, str]]]) -> None:
     (REPORTS / "linkedin_metrics.tex").write_text(
         "\n".join(
             [
-                rf"\metric{{{max_trades // 1000}k}}{{largest synthetic trade count in the checked-in main comparison}}\hfill",
+                rf"\metric{{{max_trades // 1000}k}}{{largest synthetic trade count in the main comparison}}\hfill",
                 rf"\metric{{{max_factors}}}{{active risk factors in the production-shaped performance runs}}\hfill",
                 rf"\metric{{{ratio_text}}}{{scalar/AVX2 runtime ratio in the main local comparisons}}\hfill",
                 rf"\metric{{{grad_text}}}{{max AVX2-vs-scalar input-gradient difference on the small validation book}}",
@@ -248,7 +248,7 @@ def write_timing_table(headline: dict[str, list[dict[str, str]]]) -> None:
         [
             r"\bottomrule",
             r"\end{tabularx}",
-            r"\captionof{table}{Main method comparisons generated from checked-in CSV artifacts. Throughput is path-trade-date evaluations per second. Scalar/AVX2 ratios are computed from matched timing bases within each workload.}",
+            r"\captionof{table}{Main method comparisons generated from local benchmark CSV artifacts. Throughput is path-trade-date evaluations per second. Scalar/AVX2 ratios are computed from matched timing bases within each workload.}",
             r"\end{table}",
             "",
         ]
@@ -262,7 +262,7 @@ def write_timing_table(headline: dict[str, list[dict[str, str]]]) -> None:
             r"\textit{Savine's book companion framework is intentionally omitted from the heavy production-shaped timing rows and retained as a feasible validation/reference path.}"
         )
     lines.append(
-        r"\textit{The Large 50k rows are cold one-shot runs; the Mixed 10k rows are five-run cold medians. Warm/prepared min/max/CV fields are stored in CSV/JSON where the benchmark path emits sample timers.}"
+        r"\textit{The Large 50k rows are cold one-shot runs; the Mixed 10k rows are five-run cold medians. Warm/prepared min/max/CV fields are written to local CSV/JSON where the benchmark path emits sample timers.}"
     )
     lines.append("")
     (REPORTS / "linkedin_timing_table.tex").write_text("\n".join(lines), encoding="utf-8")
