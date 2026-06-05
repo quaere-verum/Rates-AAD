@@ -1,0 +1,13 @@
+# Build outputs and dependency installs
+build/
+vcpkg_installed/
+
+# Local benchmark and generated report artifacts
+artifacts/
+docs/
+
+# Local editor settings
+.vscode/
+
+# External companion/vendor code
+third_party/

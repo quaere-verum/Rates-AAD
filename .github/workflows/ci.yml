@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows-msvc:
+    name: Windows MSVC
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          $vcpkgRoot = $env:VCPKG_INSTALLATION_ROOT
+          if ([string]::IsNullOrWhiteSpace($vcpkgRoot)) {
+            $vcpkgRoot = "C:\vcpkg"
+          }
+          $toolchain = Join-Path $vcpkgRoot "scripts\buildsystems\vcpkg.cmake"
+          cmake -S . -B build-ci -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_TOOLCHAIN_FILE="$toolchain" `
+            -DVCPKG_MANIFEST_MODE=ON `
+            -DRATES_AAD_SAVINE_ROOT="" `
+            -DRATES_AAD_ENABLE_AVX512=OFF
+
+      - name: Build
+        run: cmake --build build-ci --config Release --target rates_aad_tests bench_xva_comparisons
+
+      - name: Test
+        run: ctest --test-dir build-ci --output-on-failure
+
+      - name: Benchmark smoke
+        shell: pwsh
+        run: |
+          .\build-ci\bench_xva_comparisons.exe `
+            --book mixed_netting_small `
+            --methods compiled `
+            --paths 64 `
+            --threads 2 `
+            --risk-factors 8 `
+            --exposure-dates 5 `
+            --validation-mode scalar_reference
